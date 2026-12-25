@@ -2,7 +2,7 @@
 
 사장님·1인 사업자를 위한 무료 실무 툴킷 3종입니다. 설치 없이 브라우저에서 바로 씁니다.
 
-**▶ 바로 쓰기: https://dmsdo0110-design.github.io/workstudio-toolkit/**
+**▶ 바로 쓰기: https://workstudio-lab.github.io/workstudio-toolkit/**
 
 ## 들어 있는 도구
 
