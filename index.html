@@ -210,6 +210,19 @@ button { -webkit-appearance: none; appearance: none; }
 .store-link:active { transform: scale(.97); }
 .store-link.primary { background: var(--key); color: var(--on-key); }
 
+/* top banner → free 3-sec calculator */
+.newbanner {
+  display: flex; flex-direction: column; gap: 3px; margin: 10px 0 0;
+  padding: 14px 16px; border-radius: 18px; text-decoration: none;
+  background: linear-gradient(135deg, #4A3724 0%, #6E5233 100%); color: #FFF9F0;
+  box-shadow: 0 6px 18px rgba(62, 47, 32, .2);
+  transition: transform .12s ease-out;
+}
+.newbanner:active { transform: scale(.99); }
+.nb-badge { align-self: flex-start; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #FFD27A; color: #3E2F20; }
+.nb-title { font-size: 14px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
+.nb-cta { font-size: 13.5px; font-weight: 800; color: #FFE3B0; }
+
 /* catalog / price ladder */
 .catalog-head { padding-bottom: 16px; }
 /* top launch banner (사장님 셀프 절세 올인원 체크기) */
@@ -237,13 +250,14 @@ button { -webkit-appearance: none; appearance: none; }
 .step-price { font-size: clamp(18px, 5vw, 20px); font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 .prod-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; }
 .prod-desc { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
-.free-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.free-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tool-link {
-  min-height: 48px; padding: 8px 6px; border: 0; border-radius: 12px;
+  display: block; min-height: 48px; padding: 8px 6px; border: 0; border-radius: 12px;
   background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.3;
-  text-align: center; cursor: pointer;
+  text-align: center; text-decoration: none; cursor: pointer;
   transition: transform .12s ease-out;
 }
+.tool-link.new { background: #6E5233; color: #FFF9F0; }
 .tool-link span { display: block; font-size: 16px; margin-bottom: 2px; }
 .tool-link:active { transform: scale(.97); }
 .buy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -287,6 +301,12 @@ button { -webkit-appearance: none; appearance: none; }
     <h1>워크스튜디오 무료 툴킷</h1>
     <p>사장님의 숫자·멘트·제목을 3초 만에. 무료 3종과 전체 가격 사다리를 한 곳에 모았어요.</p>
   </header>
+
+  <a class="newbanner" href="https://workstudio-lab.github.io/workstudio-toolkit/free-calc.html" aria-label="NEW 무료 3초 계산기 2종 열기 — 1월 부가세·기타소득 22% 비교">
+    <span class="nb-badge">NEW · 무료</span>
+    <span class="nb-title">3초 계산기 2종 추가 — 1월 부가세 · 기타소득 22% 비교</span>
+    <span class="nb-cta">무료 3초 계산기 열기 →</span>
+  </a>
 
   <div class="tabbar">
     <div class="tabs" role="tablist" aria-label="무료 툴킷 선택">
@@ -568,12 +588,13 @@ button { -webkit-appearance: none; appearance: none; }
         <span class="step-tag">STEP 0 · 무료</span>
         <span class="step-price">0원</span>
       </div>
-      <h3 class="prod-title">워크스튜디오 무료 실무 툴킷 3종</h3>
-      <p class="prod-desc">지금 이 페이지에서 바로 쓰는 계산기·멘트·훅 생성기예요. 설치도 회원가입도 없이 켜자마자 쓸 수 있어요.</p>
+      <h3 class="prod-title">워크스튜디오 무료 실무 툴킷 3종 + 3초 계산기 2종</h3>
+      <p class="prod-desc">지금 이 페이지에서 바로 쓰는 계산기·멘트·훅 생성기와 1월 부가세·기타소득 22% 비교 3초 계산기예요. 설치도 회원가입도 없이 켜자마자 쓸 수 있어요.</p>
       <div class="free-tools">
         <button type="button" class="tool-link" data-jump="margin"><span>📊</span>마진·부가세 계산기</button>
         <button type="button" class="tool-link" data-jump="msg"><span>💬</span>예약·리뷰 멘트</button>
         <button type="button" class="tool-link" data-jump="hook"><span>✍️</span>첫 3초 훅·제목</button>
+        <a class="tool-link new" href="https://workstudio-lab.github.io/workstudio-toolkit/free-calc.html"><span>🧮</span>3초 계산기 — 1월 부가세·기타소득</a>
       </div>
     </div>
 

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF6F0">
+<meta name="description" content="무료 3초 계산기 — 사장님 1월 부가세 예상액, 직장인·N잡러 2026년 귀속 기타소득 분리과세(22%) vs 5월 합산 비교. 설치·회원가입 없이 바로.">
+<title>무료 3초 계산기 · 1월 부가세 · 기타소득 22% 비교 | 워크스튜디오</title>
+<style>
+:root {
+  --ground: #FAF6F0;
+  --card: #FFFDF9;
+  --card-2: #F8F1E6;
+  --fill: #F2EADF;
+  --line: #E4D8C8;
+  --text: #2E241B;
+  --quiet: #665544;
+  --faint: #7E6C5A;
+  --wood: #8B6A45;
+  --deep: #5E462D;
+  --cta-bg: #5E462D;
+  --cta-text: #FFF9F0;
+  --cta-sub: #EBD9C2;
+  --tab-bg: #EFE5D6;
+  --tab-on-bg: #3E2F20;
+  --tab-on-text: #FFF9F0;
+  --gold: #8A5A12;
+  --gold-bg: #F7EAD6;
+  --green: #355F32;
+  --green-bg: #E7EFE1;
+  --warn: #7E4A0C;
+  --warn-bg: #FAECD6;
+  --shadow: 0 1px 2px rgba(62, 47, 32, .06), 0 10px 26px rgba(62, 47, 32, .07);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #16120E;
+    --card: #221C16;
+    --card-2: #2A231B;
+    --fill: #2E261E;
+    --line: #3E3327;
+    --text: #F5EDE2;
+    --quiet: #CFC0AD;
+    --faint: #A8967F;
+    --wood: #D0AC80;
+    --deep: #EAD6B8;
+    --cta-bg: #EAD6B8;
+    --cta-text: #2E241B;
+    --cta-sub: #5E462D;
+    --tab-bg: #2A231B;
+    --tab-on-bg: #F5EDE2;
+    --tab-on-text: #2E241B;
+    --gold: #F0C58A;
+    --gold-bg: #3A2D1C;
+    --green: #A8D8A0;
+    --green-bg: #22331F;
+    --warn: #F5CB90;
+    --warn-bg: #3B2C18;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 26px rgba(0, 0, 0, .28);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(255, 244, 226, .9) 0%, rgba(255, 244, 226, 0) 60%),
+    var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: 14px 14px calc(34px + env(safe-area-inset-bottom));
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: var(--ground); }
+}
+button, input, select, a { font-family: inherit; }
+button { -webkit-appearance: none; appearance: none; }
+.wrap { max-width: 680px; margin: 0 auto; }
+
+/* header */
+.top { padding: 4px 4px 2px; }
+.back {
+  display: inline-flex; align-items: center; min-height: 32px;
+  font-size: 12.5px; font-weight: 700; color: var(--quiet); text-decoration: none;
+}
+.back:active { opacity: .7; }
+.kicker {
+  display: inline-block; margin: 6px 0 0; padding: 4px 10px; border-radius: 999px;
+  background: var(--gold-bg); color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .01em;
+}
+.top h1 {
+  margin: 10px 0 0; font-size: clamp(22px, 5.9vw, 30px); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.28; text-wrap: balance;
+}
+.top p { margin: 6px 0 0; font-size: 13.5px; color: var(--quiet); line-height: 1.55; }
+
+/* tabs */
+.tabbar { position: sticky; top: 0; z-index: 30; background: var(--ground); padding: 12px 0 10px; }
+.tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  background: var(--tab-bg); border-radius: 18px; padding: 4px;
+}
+.tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 56px; min-width: 0; border: 0; border-radius: 14px; padding: 6px 4px;
+  background: transparent; color: var(--quiet);
+  font-size: clamp(13px, 3.7vw, 15px); font-weight: 800; line-height: 1.25;
+  cursor: pointer; transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.tab small { font-size: 11.5px; font-weight: 700; opacity: .86; }
+.tab:active { transform: scale(.98); }
+.tab.active { background: var(--tab-on-bg); color: var(--tab-on-text); }
+.tab.active small { opacity: .9; }
+
+/* panels & cards */
+.panel { display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 18px; min-width: 0; box-shadow: var(--shadow);
+}
+.card-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.35; }
+.card-desc { margin: 5px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--fill); border-radius: 14px; padding: 4px; margin-top: 14px; }
+.seg button {
+  min-height: 46px; border: 0; border-radius: 11px; background: transparent; color: var(--quiet);
+  font-size: 14px; font-weight: 800; line-height: 1.2; cursor: pointer; padding: 4px 6px;
+  transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.seg button:active { transform: scale(.98); }
+.seg button.active { background: var(--tab-on-bg); color: var(--tab-on-text); }
+
+.block { margin-top: 16px; }
+.block-label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); margin-bottom: 8px; }
+.hint { margin: 8px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.55; }
+
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chip {
+  min-height: 46px; padding: 4px 8px; border: 0; border-radius: 12px;
+  background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.25;
+  cursor: pointer; transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.chip:active { transform: scale(.98); }
+.chip.active { background: var(--tab-on-bg); color: var(--tab-on-text); }
+
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+@media (min-width: 560px) { .form-grid.cols { grid-template-columns: 1fr 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label { font-size: 13px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
+.input-wrap { position: relative; }
+.input, .select {
+  width: 100%; min-height: 54px; border: 1px solid transparent; border-radius: 14px;
+  background: var(--fill); color: var(--text);
+  padding: 0 14px; font-size: 19px; font-weight: 800; outline: none;
+  transition: box-shadow .15s ease-out, border-color .15s ease-out;
+}
+.input::placeholder { color: var(--faint); font-weight: 600; }
+.input:focus, .select:focus { border-color: var(--wood); box-shadow: 0 0 0 3px rgba(139, 106, 69, .22); }
+.input.has-suffix { padding-right: 38px; }
+.suffix { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: var(--quiet); pointer-events: none; }
+.select {
+  -webkit-appearance: none; appearance: none; font-size: 15px; font-weight: 700; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%238B6A45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 14px 9px;
+  line-height: 1.3; white-space: normal;
+}
+
+/* result */
+.result { background: linear-gradient(160deg, var(--card) 0%, var(--card-2) 100%); }
+.result-kicker { margin: 0; font-size: 13px; font-weight: 800; color: var(--deep); letter-spacing: .01em; }
+.result-num {
+  margin: 4px 0 0; font-size: clamp(32px, 9.6vw, 44px); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.1; overflow-wrap: anywhere;
+}
+.result-num .unit { font-size: .52em; font-weight: 700; color: var(--quiet); margin-left: 3px; letter-spacing: 0; }
+.result-num.neg { color: var(--green); }
+.result-sub { margin: 8px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
+.rows { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; line-height: 1.4; }
+.row .k { color: var(--quiet); min-width: 0; }
+.row .v { font-weight: 800; white-space: nowrap; text-align: right; }
+.row.total { font-size: 15px; padding-top: 8px; border-top: 1px solid var(--line); }
+.row.total .v { font-size: 17px; }
+
+.tip {
+  margin: 14px 0 0; padding: 12px 14px; border-radius: 14px;
+  background: var(--gold-bg); color: var(--text); font-size: 13.5px; font-weight: 700; line-height: 1.55;
+}
+.tip b { color: var(--gold); margin-right: 4px; }
+
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.cmp-box {
+  position: relative; min-width: 0; background: var(--fill); border-radius: 16px; padding: 13px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.cmp-box.win { outline: 2px solid var(--deep); outline-offset: -2px; }
+.cmp-head { font-size: 12.5px; font-weight: 800; color: var(--quiet); line-height: 1.35; }
+.cmp-num { font-size: clamp(17px, 4.9vw, 21px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.cmp-rate { font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+.win-tag {
+  align-self: flex-start; margin-top: 2px; padding: 2px 8px; border-radius: 999px;
+  background: var(--deep); color: var(--cta-text); font-size: 11px; font-weight: 800;
+}
+@media (prefers-color-scheme: dark) { .win-tag { color: #2E241B; } }
+
+.verdict {
+  margin: 12px 0 0; padding: 13px 14px; border-radius: 14px;
+  font-size: 14px; font-weight: 800; line-height: 1.5;
+  background: var(--green-bg); color: var(--green);
+}
+.verdict.warn { background: var(--warn-bg); color: var(--warn); }
+.verdict.neutral { background: var(--fill); color: var(--text); }
+.verdict small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; line-height: 1.5; opacity: .95; }
+
+/* CTA */
+.cta-wrap { margin-top: 16px; }
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
+  width: 100%; min-height: 60px; padding: 14px 16px; border-radius: 18px;
+  background: var(--cta-bg); color: var(--cta-text); text-decoration: none;
+  font-size: clamp(14.5px, 4vw, 16px); font-weight: 800; line-height: 1.42; letter-spacing: -0.01em;
+  text-align: center; box-shadow: 0 6px 18px rgba(62, 47, 32, .22);
+  transition: transform .12s ease-out, filter .15s ease-out;
+}
+.cta:active { transform: scale(.985); filter: brightness(1.06); }
+.cta .arrow { font-weight: 800; }
+.cta-sub { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--cta-sub); line-height: 1.5; }
+.cta-wrap .cta-sub { color: var(--quiet); }
+
+/* disclaimer & footer */
+.disclaimer {
+  margin: 2px 0 0; padding: 14px 16px; border-radius: 16px;
+  background: var(--fill); color: var(--quiet); font-size: 12.5px; line-height: 1.6;
+}
+.disclaimer b { color: var(--text); }
+.foot { margin: 12px 0 0; text-align: center; font-size: 12px; color: var(--faint); line-height: 1.6; }
+.foot a { color: var(--quiet); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+@media (max-width: 380px) {
+  body { padding-left: 11px; padding-right: 11px; }
+  .card { padding: 16px; border-radius: 20px; }
+  .chip { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">← 워크스튜디오 무료 툴킷</a>
+    <p class="kicker">무료 3초 계산기</p>
+    <h1>숫자 두 개 넣고, 3초 만에 내 세금 확인</h1>
+    <p>설치도 회원가입도 없이 지금 바로. 입력한 숫자는 이 기기 밖으로 나가지 않아요.</p>
+  </header>
+
+  <div class="tabbar">
+    <div class="tabs" role="tablist" aria-label="무료 3초 계산기 선택">
+      <button class="tab active" type="button" role="tab" id="tab-vat" data-tab="vat" aria-selected="true" aria-controls="panel-vat">
+        사장님 · 1월 부가세
+        <small>일반·간이 3초 예상</small>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-other" data-tab="other" aria-selected="false" aria-controls="panel-other">
+        직장인·N잡러 · 기타소득
+        <small>분리과세 22% vs 5월 합산</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 1 : 사장님 1월 부가세 ===================== -->
+  <section class="panel" id="panel-vat" role="tabpanel" aria-labelledby="tab-vat">
+    <div class="card">
+      <h2 class="card-title">1월 부가세, 얼마 나올까요?</h2>
+      <p class="card-desc">1월 25일 확정신고 전에 3초로 미리 확인해 보세요. 과세유형만 고르고 매출·매입 두 칸만 채우면 돼요.</p>
+
+      <div class="seg" role="group" aria-label="과세유형 선택">
+        <button type="button" class="active" id="biz-general" data-biz="general" aria-pressed="true">일반과세자</button>
+        <button type="button" id="biz-simplified" data-biz="simplified" aria-pressed="false">간이과세자</button>
+      </div>
+
+      <div class="block" id="industry-block" hidden>
+        <span class="block-label" id="industry-label">간이과세 업종 (부가가치율)</span>
+        <div class="chips" id="industry-chips" role="group" aria-labelledby="industry-label">
+          <button type="button" class="chip" data-ind="food">음식점·카페 15%</button>
+          <button type="button" class="chip" data-ind="retail">소매·온라인 15%</button>
+          <button type="button" class="chip" data-ind="make">제조 20%</button>
+          <button type="button" class="chip active" data-ind="service">그 밖의 서비스 30%</button>
+        </div>
+      </div>
+
+      <div class="form-grid cols">
+        <div class="field">
+          <label for="vat-revenue" id="vat-revenue-label">매출 (2026년 7~12월 합계 · 부가세 포함)</label>
+          <div class="input-wrap">
+            <input class="input money has-suffix" id="vat-revenue" type="text" inputmode="numeric" value="50,000,000" autocomplete="off" aria-describedby="vat-revenue-hint">
+            <span class="suffix">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="vat-purchase" id="vat-purchase-label">매입 (2026년 7~12월 합계 · 부가세 포함)</label>
+          <div class="input-wrap">
+            <input class="input money has-suffix" id="vat-purchase" type="text" inputmode="numeric" value="20,000,000" autocomplete="off" aria-describedby="vat-purchase-hint">
+            <span class="suffix">원</span>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="vat-revenue-hint">공급대가(부가세 포함) 기준 · 일반과세는 1월 25일까지 2026년 2기(7~12월) 확정신고</p>
+      <p class="hint" id="vat-purchase-hint">세금계산서·사업용 카드로 받은 과세 매입만 넣으세요. (적격증빙분, 공급대가)</p>
+    </div>
+
+    <div class="card result" id="vat-result" aria-live="polite">
+      <p class="result-kicker" id="vat-result-kicker">1월 25일까지 낼 예상 부가세</p>
+      <p class="result-num" id="vat-result-num">2,727,273<span class="unit">원</span></p>
+      <p class="result-sub" id="vat-result-sub"></p>
+      <div class="rows" id="vat-rows"></div>
+      <p class="tip" id="vat-tip"></p>
+      <div class="cta-wrap">
+        <a class="cta" href="https://www.latpeed.com/products/iilZ6" target="_blank" rel="noopener" aria-label="전체 53종 영수증 판독·신고 달력·24쪽 가이드 보기 — 래피드 19,900원부터">전체 53종 영수증 판독·신고 달력·24쪽 가이드 보기 (19,900원 →)</a>
+        <p class="cta-sub">래피드에서 바로 구매 · 체크기 단독 19,900원 (얼리버드) · DELUXE 29,000원 · PREMIUM 39,000원</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2 : 직장인·N잡러 기타소득 ===================== -->
+  <section class="panel" id="panel-other" role="tabpanel" aria-labelledby="tab-other" hidden>
+    <div class="card">
+      <h2 class="card-title">기타소득, 22%로 끝낼까요? 5월에 합칠까요?</h2>
+      <p class="card-desc">2026년 귀속 · 원고료·강연료 같은 기타소득(연 300만 원 이하)이 22% 분리과세가 유리한지, 5월 종합소득세 합산이 유리한지 3초 만에 비교해요.</p>
+
+      <div class="form-grid cols">
+        <div class="field">
+          <label for="oth-income">기타소득 수입금액 (2026년 연 합계)</label>
+          <div class="input-wrap">
+            <input class="input money has-suffix" id="oth-income" type="text" inputmode="numeric" value="5,000,000" autocomplete="off" aria-describedby="oth-income-hint">
+            <span class="suffix">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="oth-bracket">본업(근로) 과세표준 구간 · 한계세율</label>
+          <select class="select" id="oth-bracket">
+            <option value="0.06">1,400만 원 이하 · 6%</option>
+            <option value="0.15" selected>1,400만~5,000만 원 · 15%</option>
+            <option value="0.24">5,000만~8,800만 원 · 24%</option>
+            <option value="0.35">8,800만~1.5억 원 · 35%</option>
+            <option value="0.38">1.5억~3억 원 · 38%</option>
+            <option value="0.40">3억~5억 원 · 40%</option>
+            <option value="0.42">5억~10억 원 · 42%</option>
+            <option value="0.45">10억 원 초과 · 45%</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="oth-income-hint">필요경비 60% 자동 인정 → 기타소득금액 = 수입 × 40% · 기타소득금액 300만 원(=수입 750만 원)까지 선택 가능</p>
+    </div>
+
+    <div class="card result" id="oth-result" aria-live="polite">
+      <p class="result-kicker">기타소득금액 (수입 × 40%, 필요경비 제외)</p>
+      <p class="result-num" id="oth-result-num">2,000,000<span class="unit">원</span></p>
+      <p class="result-sub" id="oth-result-sub"></p>
+      <div class="cmp" id="oth-cmp">
+        <div class="cmp-box" id="oth-sep-box">
+          <span class="cmp-head">① 분리과세<br>22%로 종결</span>
+          <span class="cmp-num" id="oth-sep-num">440,000원</span>
+          <span class="cmp-rate" id="oth-sep-rate">세금 20% + 지방세 10%</span>
+          <span class="win-tag" id="oth-sep-tag" hidden>유리</span>
+        </div>
+        <div class="cmp-box" id="oth-comb-box">
+          <span class="cmp-head">② 5월 종합과세 합산<br><span id="oth-comb-rate-label">실효 16.5%</span></span>
+          <span class="cmp-num" id="oth-comb-num">330,000원</span>
+          <span class="cmp-rate" id="oth-comb-rate">한계세율 15% + 지방세 10%</span>
+          <span class="win-tag" id="oth-comb-tag" hidden>유리</span>
+        </div>
+      </div>
+      <div class="verdict" id="oth-verdict"></div>
+      <p class="hint" id="oth-note">8.8% 원천징수는 22% 분리과세를 미리 떼 간 것과 같아요. 5월에 합산하면 이미 낸 세금을 빼고 차액만 추가납부·환급돼요.</p>
+      <div class="cta-wrap">
+        <a class="cta" href="https://www.latpeed.com/products/6vJ_B" target="_blank" rel="noopener" aria-label="전체 연말정산·네트제 체크기 + 28쪽 가이드 보기 — 래피드 14,900원부터">전체 연말정산·네트제 체크기 + 28쪽 가이드 보기 (14,900원 →)</a>
+        <p class="cta-sub">래피드에서 바로 구매 · 체크기 단독 14,900원 · DELUXE 24,900원 · PREMIUM 34,900원</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">본 계산기는 참고용 간이 시뮬레이션이며 실제 세액과 다를 수 있습니다. 정확한 신고는 국세청 홈택스·세무사와 확인하세요.</p>
+  <p class="foot">워크스튜디오 무료 3초 계산기 · 모든 계산은 이 기기 안에서만 처리돼요<br><a href="index.html">무료 툴킷 3종 전체 보기 →</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     PURE CALC (no DOM) — unit-tested before deploy
+     ========================================================= */
+  var SIMPLIFIED_MAX = 104000000;           /* 간이과세 기준: 직전 연도 공급대가 1억 400만 원 미만 */
+  var SIMPLIFIED_EXEMPT_LIMIT = 48000000;   /* 간이과세 납부의무 면제: 공급대가 4,800만 원 미만 (신고는 필요) */
+  var VALUE_ADD = {
+    food:    { rate: 0.15, label: '음식점·카페 15%' },
+    retail:  { rate: 0.15, label: '소매·온라인 15%' },
+    make:    { rate: 0.20, label: '제조 20%' },
+    service: { rate: 0.30, label: '그 밖의 서비스 30%' }
+  };
+  var BRACKETS = [
+    { rate: 0.06, label: '1,400만 원 이하 · 6%' },
+    { rate: 0.15, label: '1,400만~5,000만 원 · 15%' },
+    { rate: 0.24, label: '5,000만~8,800만 원 · 24%' },
+    { rate: 0.35, label: '8,800만~1.5억 원 · 35%' },
+    { rate: 0.38, label: '1.5억~3억 원 · 38%' },
+    { rate: 0.40, label: '3억~5억 원 · 40%' },
+    { rate: 0.42, label: '5억~10억 원 · 42%' },
+    { rate: 0.45, label: '10억 원 초과 · 45%' }
+  ];
+  var OTHER_NET_LIMIT = 3000000;             /* 기타소득금액(필요경비 제외) 300만 원 이하 → 분리과세 선택 가능 */
+  var OTHER_EXPENSE_RATE = 0.60;             /* 필요경비 60% 인정 → 기타소득금액 = 수입 × 40% */
+
+  function toNum(v) {
+    var n = parseFloat(String(v === undefined || v === null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function roundWon(n) { return Math.round(Number(n) || 0); }
+  function clamp(n, lo, hi) { n = Number(n) || 0; return Math.min(hi, Math.max(lo, n)); }
+
+  /* 1) 사장님 — 1월 부가세 예상액 (일반 / 간이)
+     - 일반과세: 매출세액(공급대가×10/110) − 매입세액(공급대가×10/110) = 예상 납부(또는 환급)
+     - 간이과세: 공급대가×업종별 가치율×10% − 매입세액 공제(매입 공급대가×0.5%)
+                 공급대가 4,800만 원 미만이면 납부의무 면제(신고는 필요)
+     ※ 계산식은 유료 1탄 '사장님 셀프 절세 올인원 체크기'의 calcVat와 동일한 간이 버전 */
+  function calcVatPreview(i) {
+    i = i || {};
+    var bizType = i.bizType === 'simplified' ? 'simplified' : 'general';
+    var industry = VALUE_ADD[i.industry] ? i.industry : 'service';
+    var revenue = Math.max(0, toNum(i.revenue));
+    var purchase = Math.max(0, toNum(i.purchase));
+    var out = {
+      ok: revenue > 0, bizType: bizType, industry: industry, revenue: revenue, purchase: purchase,
+      valueAddRate: 0, valueAddLabel: '',
+      outputVat: 0, inputVat: 0, beforeCredit: 0, netVat: 0,
+      refundable: false, refundAmount: 0, paymentExempt: false, overSimplified: false
+    };
+
+    if (bizType === 'general') {
+      out.outputVat = roundWon(revenue * 10 / 110);
+      out.inputVat = roundWon(purchase * 10 / 110);
+      out.beforeCredit = out.outputVat - out.inputVat;
+      out.refundable = out.beforeCredit < 0;
+      out.refundAmount = out.refundable ? -out.beforeCredit : 0;
+      out.netVat = Math.max(0, out.beforeCredit);
+      return out;
+    }
+
+    var va = VALUE_ADD[industry];
+    out.valueAddRate = va.rate;
+    out.valueAddLabel = va.label;
+    out.outputVat = roundWon(revenue * va.rate * 0.10);
+    out.inputVat = roundWon(purchase * 0.005);   /* 간이 매입세액 공제 = 매입 공급대가 × 0.5% */
+    out.beforeCredit = out.outputVat - out.inputVat;
+    out.netVat = Math.max(0, out.beforeCredit);
+    out.overSimplified = revenue >= SIMPLIFIED_MAX;
+    if (revenue < SIMPLIFIED_EXEMPT_LIMIT) {
+      out.paymentExempt = true;
+      out.netVat = 0;
+    }
+    return out;
+  }
+
+  /* 세금 절약 주의 1줄 */
+  function vatTip(r) {
+    if (!r.ok) return '매출을 입력하면 예상 부가세와 절약 포인트를 바로 알려 드려요.';
+    if (r.bizType === 'simplified') {
+      if (r.paymentExempt) return '공급대가 4,800만 원 미만은 납부의무가 면제돼요. 단, 신고는 꼭 해야 하고 매입 공제(0.5%)도 챙기세요.';
+      if (r.overSimplified) return '공급대가 1억 400만 원 이상이면 일반과세자 전환 대상이에요. 세금계산서 발급 여부를 확인하세요.';
+      return '간이과세는 매입세금계산서로 매입가의 0.5%만 빼 줘요. 카드·현금영수증 매출이면 발행세액공제(1.3%)를 따로 챙기세요.';
+    }
+    if (r.purchase <= 0) return '매입이 0원이면 매출세액을 그대로 내요. 7~12월 세금계산서·사업용 카드 매입부터 넣어 보세요.';
+    if (r.refundable) return '환급 예상이에요. 매입세금계산서·전자세금계산서를 1월 25일 전까지 홈택스에 반영하세요.';
+    return '카드·현금영수증 매출이 있으면 발행세액공제(1.3%, 연 최대 1,000만 원)를 빠뜨리지 마세요.';
+  }
+
+  /* 2) 직장인·N잡러 — 2026년 귀속 기타소득 분리과세(22%) vs 5월 종합과세 합산
+     - 기타소득금액 = 기타소득 수입 × 40% (필요경비 60% 인정)
+     - 분리과세: 기타소득금액 × 20% + 지방소득세 10% = 22%
+     - 합산: 기타소득금액 × 본업 한계세율 + 지방소득세 10%
+     - 기타소득금액 300만 원 초과 시 분리과세 선택 불가 → 종합과세 의무
+     ※ 계산식은 유료 2탄 '직장인·N잡러 절세·연말정산 셀프 체크기'의 compareOtherIncome과 동일 */
+  function calcOtherIncomePreview(marginalRate, incomeGross) {
+    var gross = Math.max(0, toNum(incomeGross));
+    var otherNet = roundWon(gross * (1 - OTHER_EXPENSE_RATE));
+    var rate = clamp(toNum(marginalRate), 0, 0.45);
+    var over = otherNet > OTHER_NET_LIMIT;
+
+    var sepTax = roundWon(otherNet * 0.20);
+    var sepLocal = roundWon(sepTax * 0.10);
+    var sepTotal = sepTax + sepLocal;
+
+    var combTax = roundWon(otherNet * rate);
+    var combLocal = roundWon(combTax * 0.10);
+    var combTotal = combTax + combLocal;
+
+    var signedDiff = combTotal - sepTotal;   /* +면 분리과세 유리, -면 종합과세 유리 */
+    var winner = over ? 'comb_required' : (signedDiff > 0 ? 'sep' : (signedDiff < 0 ? 'comb' : 'same'));
+
+    return {
+      ok: otherNet > 0, gross: gross, otherNet: otherNet, rate: rate, over: over,
+      sep: { tax: sepTax, local: sepLocal, total: sepTotal, rate: 0.22 },
+      comb: { tax: combTax, local: combLocal, total: combTotal, rate: rate * 1.1 },
+      diff: Math.abs(signedDiff), signedDiff: signedDiff, winner: winner,
+      withheld: sepTotal, extraIfComb: combTotal - sepTotal
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      calcVatPreview: calcVatPreview, vatTip: vatTip,
+      calcOtherIncomePreview: calcOtherIncomePreview,
+      VALUE_ADD: VALUE_ADD, BRACKETS: BRACKETS
+    };
+  }
+  if (typeof window !== 'undefined') {
+    window.__freeCalc = {
+      calcVatPreview: calcVatPreview, vatTip: vatTip,
+      calcOtherIncomePreview: calcOtherIncomePreview
+    };
+  }
+
+  if (typeof document === 'undefined') return;
+
+  /* =========================================================
+     DOM
+     ========================================================= */
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function formatNumber(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function won(n) { return formatNumber(n) + '원'; }
+  function pct(r) { return (Math.round(r * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+
+  /* ---------- Tabs ---------- */
+  var TABS = ['vat', 'other'];
+  function activateTab(id) {
+    if (TABS.indexOf(id) < 0) id = 'vat';
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    TABS.forEach(function (t) {
+      var p = document.getElementById('panel-' + t);
+      if (p) p.hidden = (t !== id);
+    });
+    try { sessionStorage.setItem('wst-freecalc-tab', id); } catch (e) {}
+  }
+  $$('.tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      activateTab(b.getAttribute('data-tab'));
+      window.scrollTo(0, 0);
+    });
+  });
+  try {
+    var savedTab = sessionStorage.getItem('wst-freecalc-tab');
+    if (savedTab) activateTab(savedTab);
+  } catch (e) {}
+
+  /* ---------- Money inputs ---------- */
+  function bindMoney(el, onValue) {
+    el.addEventListener('input', function () {
+      var raw = el.value.replace(/[^0-9]/g, '').slice(0, 12);
+      var num = raw ? parseInt(raw, 10) : 0;
+      el.value = raw ? formatNumber(num) : '';
+      onValue(num);
+    });
+  }
+
+  /* =========================================================
+     TAB 1 : 1월 부가세
+     ========================================================= */
+  var vatState = { bizType: 'general', industry: 'service', revenue: 50000000, purchase: 20000000 };
+  var vatRevEl = $('#vat-revenue');
+  var vatPurEl = $('#vat-purchase');
+  var vatRevLabel = $('#vat-revenue-label');
+  var vatPurLabel = $('#vat-purchase-label');
+  var vatRevHint = $('#vat-revenue-hint');
+  var vatIndustryBlock = $('#industry-block');
+
+  function renderVat() {
+    var isSimple = vatState.bizType === 'simplified';
+    var period = isSimple ? '2026년 1~12월 합계' : '2026년 7~12월 합계';
+    vatRevLabel.textContent = '매출 (' + period + ' · 부가세 포함)';
+    vatPurLabel.textContent = '매입 (' + period + ' · 부가세 포함)';
+    vatRevHint.textContent = isSimple
+      ? '공급대가(부가세 포함) 기준 · 간이과세는 2026년 1년 합계로 1월 25일까지 한 번 신고해요'
+      : '공급대가(부가세 포함) 기준 · 일반과세는 1월 25일까지 2026년 2기(7~12월) 확정신고';
+    vatIndustryBlock.hidden = !isSimple;
+
+    var r = calcVatPreview(vatState);
+    var numEl = $('#vat-result-num');
+    var kickerEl = $('#vat-result-kicker');
+    var subEl = $('#vat-result-sub');
+    var rowsEl = $('#vat-rows');
+    var rows = [];
+
+    numEl.classList.remove('neg');
+    if (r.bizType === 'general') {
+      kickerEl.textContent = '1월 25일까지 낼 예상 부가세 (일반과세 · 7~12월)';
+      if (r.refundable && r.ok) {
+        numEl.innerHTML = formatNumber(r.refundAmount) + '<span class="unit">원 환급 예상</span>';
+        numEl.classList.add('neg');
+        subEl.textContent = '매입세액이 매출세액보다 ' + won(r.refundAmount) + ' 많아요. 환급받을 수 있어요.';
+      } else {
+        numEl.innerHTML = formatNumber(r.netVat) + '<span class="unit">원</span>';
+        subEl.textContent = '매출세액에서 매입세액을 뺀 예상 납부액이에요.';
+      }
+      rows.push(['매출세액 (' + won(r.revenue) + ' × 10/110)', won(r.outputVat)]);
+      rows.push(['− 매입세액 (' + won(r.purchase) + ' × 10/110)', won(r.inputVat)]);
+      rows.push(['= 납부할 세액 (환급 전 차액)', won(r.beforeCredit), true]);
+    } else {
+      kickerEl.textContent = '1월 25일까지 낼 예상 부가세 (간이과세 · 1~12월)';
+      if (r.paymentExempt && r.ok) {
+        numEl.innerHTML = '0<span class="unit">원 (납부의무 면제)</span>';
+        subEl.textContent = '공급대가 4,800만 원 미만이라 납부할 세금은 없어요. 단, 신고는 꼭 해야 해요.';
+      } else {
+        numEl.innerHTML = formatNumber(r.netVat) + '<span class="unit">원</span>';
+        subEl.textContent = '매출에 업종별 부가가치율(' + r.valueAddLabel + ')을 곱해 계산했어요.';
+      }
+      rows.push(['매출세액 (' + won(r.revenue) + ' × ' + pct(r.valueAddRate) + ' × 10%)', won(r.outputVat)]);
+      rows.push(['− 매입세액 공제 (' + won(r.purchase) + ' × 0.5%)', won(r.inputVat)]);
+      rows.push(['= 납부할 세액', won(r.netVat), true]);
+    }
+
+    rowsEl.innerHTML = '';
+    rows.forEach(function (row) {
+      var div = document.createElement('div');
+      div.className = 'row' + (row[2] ? ' total' : '');
+      var k = document.createElement('span');
+      k.className = 'k'; k.textContent = row[0];
+      var v = document.createElement('span');
+      v.className = 'v'; v.textContent = row[1];
+      div.appendChild(k); div.appendChild(v);
+      rowsEl.appendChild(div);
+    });
+
+    var tipEl = $('#vat-tip');
+    tipEl.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = '절약 포인트';
+    tipEl.appendChild(b);
+    tipEl.appendChild(document.createTextNode(vatTip(r)));
+  }
+
+  $$('[data-biz]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      vatState.bizType = btn.getAttribute('data-biz');
+      $$('[data-biz]').forEach(function (x) {
+        var on = x === btn;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderVat();
+    });
+  });
+  $$('[data-ind]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      vatState.industry = btn.getAttribute('data-ind');
+      $$('[data-ind]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+      renderVat();
+    });
+  });
+  bindMoney(vatRevEl, function (v) { vatState.revenue = v; renderVat(); });
+  bindMoney(vatPurEl, function (v) { vatState.purchase = v; renderVat(); });
+
+  /* =========================================================
+     TAB 2 : 기타소득 분리과세 vs 합산
+     ========================================================= */
+  var othState = { income: 5000000, rate: 0.15 };
+  var othIncomeEl = $('#oth-income');
+  var othBracketEl = $('#oth-bracket');
+
+  function renderOther() {
+    var r = calcOtherIncomePreview(othState.rate, othState.income);
+    $('#oth-result-num').innerHTML = formatNumber(r.otherNet) + '<span class="unit">원</span>';
+    $('#oth-result-sub').textContent = '수입 ' + won(r.gross) + ' × 40% (필요경비 60% 인정)';
+
+    $('#oth-sep-num').textContent = won(r.sep.total);
+    $('#oth-sep-rate').textContent = '세금 ' + won(r.sep.tax) + ' + 지방세 ' + won(r.sep.local);
+    $('#oth-comb-num').textContent = won(r.comb.total);
+    $('#oth-comb-rate-label').textContent = '실효 ' + pct(r.comb.rate);
+    $('#oth-comb-rate').textContent = '한계세율 ' + pct(r.rate) + ' + 지방세 ' + won(r.comb.local);
+
+    var sepWin = r.winner === 'sep';
+    var combWin = r.winner === 'comb';
+    $('#oth-sep-box').classList.toggle('win', sepWin);
+    $('#oth-comb-box').classList.toggle('win', combWin);
+    $('#oth-sep-tag').hidden = !sepWin;
+    $('#oth-comb-tag').hidden = !combWin;
+
+    var vEl = $('#oth-verdict');
+    vEl.className = 'verdict';
+    vEl.innerHTML = '';
+    if (!r.ok) {
+      vEl.classList.add('neutral');
+      vEl.textContent = '기타소득 수입금액을 입력하면 두 방법의 세금을 바로 비교해 드려요.';
+    } else if (r.winner === 'comb_required') {
+      vEl.classList.add('warn');
+      vEl.innerHTML = '';
+      vEl.appendChild(document.createTextNode('⚠ 기타소득금액 ' + won(r.otherNet) + ' > 300만 원 — 분리과세를 고를 수 없어요. 종합과세 의무 대상이에요.'));
+      var sm = document.createElement('small');
+      sm.textContent = '5월에 합산 신고하면 이미 뗀 8.8%(' + won(r.withheld) + ')를 빼고 ' +
+        (r.extraIfComb >= 0 ? won(r.extraIfComb) + '을 추가납부' : won(Math.abs(r.extraIfComb)) + '을 환급') + '해요.';
+      vEl.appendChild(sm);
+    } else if (r.winner === 'sep') {
+      vEl.textContent = '✓ 분리과세가 ' + won(r.diff) + ' 더 유리 — 내 한계세율 ' + pct(r.rate) +
+        ' × 1.1 = ' + pct(r.comb.rate) + ' 로 22%보다 높아요. 22% 분리과세로 종결하세요.';
+    } else if (r.winner === 'comb') {
+      vEl.textContent = '✓ 5월 합산이 ' + won(r.diff) + ' 더 유리 — 내 한계세율 ' + pct(r.rate) +
+        ' × 1.1 = ' + pct(r.comb.rate) + ' 로 22%보다 낮아요. 5월에 합산 신고하세요.';
+    } else {
+      vEl.classList.add('neutral');
+      vEl.textContent = '두 방법의 세금이 같아요 (' + won(r.sep.total) + '). 분리과세로 종결해도 손해가 없어요.';
+    }
+  }
+
+  bindMoney(othIncomeEl, function (v) { othState.income = v; renderOther(); });
+  othBracketEl.addEventListener('change', function () {
+    othState.rate = toNum(othBracketEl.value);
+    renderOther();
+  });
+
+  renderVat();
+  renderOther();
+})();
+</script>
+</body>
+</html>
