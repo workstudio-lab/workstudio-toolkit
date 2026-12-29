@@ -222,6 +222,10 @@ button { -webkit-appearance: none; appearance: none; }
 .launch .buy-row .store-link { min-height: 50px; }
 .launch .buy-row .store-link.primary { font-size: 14.5px; font-weight: 800; }
 .launch-note { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.5; }
+/* 1탄 + 2탄 나란히 (좁은 화면에서는 세로로 쌓임) */
+.launch-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: stretch; }
+.launch-row .launch { min-width: 0; }
+@media (min-width: 720px) { .launch-row { grid-template-columns: 1fr 1fr; } }
 .step { display: flex; flex-direction: column; gap: 10px; }
 .step-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .step-tag {
@@ -522,19 +526,35 @@ button { -webkit-appearance: none; appearance: none; }
 
   <!-- ===================== TAB 4 : CATALOG (PRICE LADDER) ===================== -->
   <section class="panel" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" hidden>
-    <!-- ===== TOP LAUNCH BANNER : 사장님 셀프 절세 올인원 체크기 (래피드 우선 · 크티 보조) ===== -->
-    <div class="card launch" id="launch-owner-tax-kit">
-      <div class="launch-top">
-        <span class="step-tag">NEW</span>
-        <span class="launch-kicker">사장님 셀프 절세 올인원 체크기</span>
+    <!-- ===== TOP LAUNCH BANNERS : 1탄(사장님) + 2탄(직장인·N잡러) 나란히 ===== -->
+    <div class="launch-row">
+      <div class="card launch" id="launch-owner-tax-kit">
+        <div class="launch-top">
+          <span class="step-tag">NEW</span>
+          <span class="launch-kicker">사장님 셀프 절세 올인원 체크기</span>
+        </div>
+        <h2 class="launch-title">1억 미만 개인사업자, 기장료 연 105만 원 내기 전에 이것 3개부터 보세요.</h2>
+        <p class="launch-sub">영수증 53종 3축 판독 · 2027년 요율 반영 · 기기 내 로컬 실행</p>
+        <div class="buy-row">
+          <a class="store-link primary" href="https://www.latpeed.com/products/iilZ6" target="_blank" rel="noopener" aria-label="사장님 셀프 절세 올인원 체크기 — 래피드에서 3분 셀프 체크 시작">3분 셀프 체크 시작 →</a>
+          <a class="store-link" href="https://ctee.kr/item/store/145556" target="_blank" rel="noopener" aria-label="사장님 셀프 절세 올인원 체크기 — 크티에서 보기">크티에서 보기</a>
+        </div>
+        <p class="launch-note">체크기 단독 19,900원 (얼리버드) · DELUXE 29,000원 · PREMIUM 39,000원</p>
       </div>
-      <h2 class="launch-title">1억 미만 개인사업자, 기장료 연 105만 원 내기 전에 이것 3개부터 보세요.</h2>
-      <p class="launch-sub">영수증 53종 3축 판독 · 2027년 요율 반영 · 기기 내 로컬 실행</p>
-      <div class="buy-row">
-        <a class="store-link primary" href="https://www.latpeed.com/products/iilZ6" target="_blank" rel="noopener" aria-label="사장님 셀프 절세 올인원 체크기 — 래피드에서 3분 셀프 체크 시작">3분 셀프 체크 시작 →</a>
-        <a class="store-link" href="https://ctee.kr/item/store/145556" target="_blank" rel="noopener" aria-label="사장님 셀프 절세 올인원 체크기 — 크티에서 보기">크티에서 보기</a>
+
+      <div class="card launch" id="launch-worker-tax-kit">
+        <div class="launch-top">
+          <span class="step-tag">NEW</span>
+          <span class="launch-kicker">직장인·N잡러 절세·연말정산 셀프 체크기</span>
+        </div>
+        <h2 class="launch-title">월급 세금은 연말정산, 부업 세금은 5월 — 네트제·N잡러 세금을 3분 만에 미리 계산하세요.</h2>
+        <p class="launch-sub">회사 연말정산 vs 5월 직접 신고 비교 · 분리과세 vs 합산 비교 · 건보 2,000만 원 문턱 · 2026년 귀속 기준</p>
+        <div class="buy-row">
+          <a class="store-link primary" href="https://www.latpeed.com/products/6vJ_B" target="_blank" rel="noopener" aria-label="직장인·N잡러 절세·연말정산 셀프 체크기 — 래피드에서 3분 셀프 체크 시작">3분 셀프 체크 시작 →</a>
+          <a class="store-link" href="https://ctee.kr/item/store/145887" target="_blank" rel="noopener" aria-label="직장인·N잡러 절세·연말정산 셀프 체크기 — 크티에서 보기">크티에서 보기</a>
+        </div>
+        <p class="launch-note">체크기 단독 14,900원 · DELUXE 24,900원 · PREMIUM 34,900원</p>
       </div>
-      <p class="launch-note">체크기 단독 19,900원 (얼리버드) · DELUXE 29,000원 · PREMIUM 39,000원</p>
     </div>
 
     <div class="card catalog-head">
