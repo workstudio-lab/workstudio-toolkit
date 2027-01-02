@@ -265,11 +265,11 @@ button { -webkit-appearance: none; appearance: none; }
 
   <div class="tabbar">
     <div class="tabs" role="tablist" aria-label="무료 3초 계산기 선택">
-      <button class="tab active" type="button" role="tab" id="tab-vat" data-tab="vat" aria-selected="true" aria-controls="panel-vat">
+      <button class="tab" type="button" role="tab" id="tab-vat" data-tab="vat" aria-selected="false" aria-controls="panel-vat">
         사장님 · 1월 부가세
         <small>일반·간이 3초 예상</small>
       </button>
-      <button class="tab" type="button" role="tab" id="tab-other" data-tab="other" aria-selected="false" aria-controls="panel-other">
+      <button class="tab active" type="button" role="tab" id="tab-other" data-tab="other" aria-selected="true" aria-controls="panel-other">
         직장인·N잡러 · 기타소득
         <small>분리과세 22% vs 5월 합산</small>
       </button>
@@ -277,7 +277,7 @@ button { -webkit-appearance: none; appearance: none; }
   </div>
 
   <!-- ===================== TAB 1 : 사장님 1월 부가세 ===================== -->
-  <section class="panel" id="panel-vat" role="tabpanel" aria-labelledby="tab-vat">
+  <section class="panel" id="panel-vat" role="tabpanel" aria-labelledby="tab-vat" hidden>
     <div class="card">
       <h2 class="card-title">1월 부가세, 얼마 나올까요?</h2>
       <p class="card-desc">1월 25일 확정신고 전에 3초로 미리 확인해 보세요. 과세유형만 고르고 매출·매입 두 칸만 채우면 돼요.</p>
@@ -331,7 +331,7 @@ button { -webkit-appearance: none; appearance: none; }
   </section>
 
   <!-- ===================== TAB 2 : 직장인·N잡러 기타소득 ===================== -->
-  <section class="panel" id="panel-other" role="tabpanel" aria-labelledby="tab-other" hidden>
+  <section class="panel" id="panel-other" role="tabpanel" aria-labelledby="tab-other">
     <div class="card">
       <h2 class="card-title">기타소득, 22%로 끝낼까요? 5월에 합칠까요?</h2>
       <p class="card-desc">2026년 귀속 · 원고료·강연료 같은 기타소득(연 300만 원 이하)이 22% 분리과세가 유리한지, 5월 종합소득세 합산이 유리한지 3초 만에 비교해요.</p>
@@ -544,7 +544,7 @@ button { -webkit-appearance: none; appearance: none; }
   /* ---------- Tabs ---------- */
   var TABS = ['vat', 'other'];
   function activateTab(id) {
-    if (TABS.indexOf(id) < 0) id = 'vat';
+    if (TABS.indexOf(id) < 0) id = 'other';
     $$('.tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === id;
       b.classList.toggle('active', on);
